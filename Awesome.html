@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Awesome!</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(60% 60% at 50% 0%, #fde68a 0%, transparent 60%),
+                  conic-gradient(from 180deg at 50% 50%, #dbeafe 0%, #f5d0fe 30%, #fecaca 55%, #bfdbfe 75%, #fef3c7 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      background: linear-gradient(to right, #d946ef, #dc2626, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      animation: popIn 1s ease forwards;
+    }
+    .container {
+      position: relative;
+      padding: 2rem 4rem;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(10px);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .emoji {
+      position: absolute;
+      font-size: 2rem;
+      user-select: none;
+      animation: floatUp 8s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>You're Awesome!</h1>
+  </div>
+
+  <!-- Floating emojis -->
+  <div class="emoji" style="left: 10%; animation-delay: 0s;">🎉</div>
+  <div class="emoji" style="left: 30%; animation-delay: 1s;">🎈</div>
+  <div class="emoji" style="left: 50%; animation-delay: 2s;">✨</div>
+  <div class="emoji" style="left: 70%; animation-delay: 3s;">🌟</div>
+  <div class="emoji" style="left: 90%; animation-delay: 4s;">🎊</div>
+
+  <canvas id="confetti"></canvas>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script>
+    const canvas = document.getElementById('confetti');
+    const myConfetti = confetti.create(canvas, { resize: true, useWorker: true });
+
+    function shoot() {
+      myConfetti({
+        particleCount: 80,
+        spread: 60,
+        origin: { x: Math.random(), y: Math.random() * 0.5 },
+        scalar: 1.2
+      });
+    }
+
+    // Initial bursts
+    shoot();
+    setTimeout(shoot, 500);
+    setTimeout(shoot, 1000);
+
+    // Random bursts
+    setInterval(shoot, 2000);
+  </script>
+</body>
+</html>
